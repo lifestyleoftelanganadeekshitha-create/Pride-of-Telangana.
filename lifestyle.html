@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lifestyle | Pride of Telangana</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#f3eadf;
+    --text:#2b2b2b;
+    --accent:#d4a017;
+    --card:#ffffff;
+}
+
+body.dark{
+    --bg:#121212;
+    --text:#eeeeee;
+    --card:#1e1e1e;
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    transition:0.4s ease;
+}
+
+/* HEADER */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    position:sticky;
+    top:0;
+    background:var(--bg);
+    z-index:1000;
+}
+
+.logo{
+    font-family:'Playfair Display', serif;
+    font-size:22px;
+    font-weight:700;
+}
+
+nav a{
+    text-decoration:none;
+    margin:0 18px;
+    font-size:14px;
+    letter-spacing:1px;
+    color:var(--text);
+}
+
+nav a.active{
+    color:var(--accent);
+}
+
+.theme-toggle{
+    cursor:pointer;
+    font-size:18px;
+}
+
+/* HERO */
+
+.hero{
+    height:88vh;
+    background:url("Images/herolifestyle.webp") center/cover no-repeat;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.45);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:800px;
+}
+
+.hero h1{
+    font-family:'Playfair Display', serif;
+    font-size:64px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.7;
+}
+
+/* SECTION */
+
+.section{
+    padding:100px 12%;
+}
+
+.section-title{
+    text-align:center;
+    font-family:'Playfair Display', serif;
+    font-size:42px;
+}
+
+.section-title::after{
+    content:"";
+    display:block;
+    width:80px;
+    height:4px;
+    background:var(--accent);
+    margin:15px auto 40px;
+    border-radius:3px;
+}
+
+.intro{
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+    font-size:17px;
+    line-height:1.9;
+}
+
+/* CONTENT */
+
+.content{
+    display:flex;
+    align-items:center;
+    gap:60px;
+    margin-top:100px;
+}
+
+.content img{
+    width:48%;
+    height:320px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.text{
+    width:52%;
+}
+
+.text h2{
+    font-family:'Playfair Display', serif;
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.text p{
+    font-size:16px;
+    line-height:1.9;
+    margin-bottom:15px;
+}
+
+.reverse{
+    flex-direction:row-reverse;
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--card);
+    padding:70px 12%;
+    margin-top:120px;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+}
+
+.footer-column{
+    width:30%;
+}
+
+.footer-column h3{
+    font-family:'Playfair Display', serif;
+    margin-bottom:20px;
+}
+
+.footer-column a{
+    display:block;
+    text-decoration:none;
+    color:var(--text);
+    margin:6px 0;
+}
+
+.quote{
+    font-style:italic;
+    border-left:4px solid var(--accent);
+    padding-left:15px;
+    line-height:1.7;
+}
+
+.copyright{
+    text-align:center;
+    margin-top:50px;
+    font-size:13px;
+}
+
+/* SCROLL BUTTON */
+
+#topBtn{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:var(--accent);
+    border:none;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">⭐ Pride of Telangana</div>
+<nav>
+<a href="index.html">HOME</a>
+<a href="cuisines.html">CUISINES</a>
+<a href="lifestyle.html" class="active">LIFESTYLE</a>
+<a href="celebrations.html">CELEBRATIONS</a>
+<a href="arts.html">ARTS</a>
+<span class="theme-toggle" onclick="toggleTheme()">🌙</span>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Life in Telangana</h1>
+<p>Where ancient traditions meet rising skylines, and every sunrise carries stories of resilience, rhythm, and remarkable transformation.</p>
+</div>
+</section>
+
+<section class="section">
+
+<div class="section-title">Life in Telangana</div>
+
+<div class="intro">
+Telangana is a land of beautiful contrasts where heritage and progress walk hand in hand. From the energetic technology corridors of Hyderabad to the quiet agricultural villages spread across the Deccan plateau, the lifestyle of Telangana reflects both ambition and authenticity. People here balance modern careers with deep-rooted traditions, global exposure with local pride, and innovation with identity. Everyday life in Telangana is shaped by strong family bonds, respect for elders, vibrant festivals, hardworking communities, and a spirit that values both education and cultural continuity.
+</div>
+
+<!-- 1 -->
+<div class="content">
+<img src="Images/modernlife.jpg" alt="modernlife">
+<div class="text">
+<h2>Modern Life & IT Revolution</h2>
+<p>
+Hyderabad, the capital of Telangana, has transformed into one of India’s leading technology and innovation hubs. The HITEC City area stands as a symbol of this rapid progress, housing global giants such as Google, Microsoft, Amazon, and Meta. Thousands of engineers, software developers, data analysts, and entrepreneurs contribute to the thriving IT ecosystem every day. Young professionals from across India move here seeking career growth, competitive salaries, and international exposure.
+</p>
+<p>
+Urban lifestyle in Telangana is fast-paced yet culturally grounded. Metro rail connectivity, modern residential apartments, international schools, co-working spaces, and luxury malls define the cityscape. Cafés are filled with startup discussions, corporate offices operate around the clock, and nightlife continues to grow steadily. Despite modernization, values of politeness and hospitality remain strong. Greetings like “Namaskaram” and “Adaab” reflect a culture of mutual respect that blends Telugu and Urdu influences seamlessly.
+</p>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="content reverse">
+<img src="Images/Chevella-Village-1.avif" alt="Rural life">
+<div class="text">
+<h2>Rural Life & Agricultural Heritage</h2>
+<p>
+Beyond the city skyline lies the agricultural heartland of Telangana. Farming continues to be the backbone of rural life, with crops such as rice, cotton, maize, turmeric, and red chilies cultivated extensively. Large irrigation projects like the Kaleshwaram Lift Irrigation Project have significantly improved water access, empowering farmers and stabilizing incomes.
+</p>
+<p>
+Village life follows a rhythm connected to seasons and harvest cycles. Families often live in joint households where elders guide decisions and traditions are passed down generations. Weekly markets, temple festivals, and village fairs known as “jatara” bring communities together. Even as mechanization increases, traditional farming methods and collective celebrations maintain a strong presence in rural society.
+</p>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="content">
+<img src="Images/Gemini_Generated_Image_y5b454y5b454y5b4.png" alt="Language">
+<div class="text">
+<h2>Language, Values & Social Identity</h2>
+<p>
+Telugu is the primary language of Telangana, spoken with a distinctive regional accent that is expressive and warm. Urdu also plays a significant role, particularly in Hyderabad, reflecting the historical influence of the Nizam era. This bilingual character shapes everyday conversations, poetry, literature, and even humor.
+</p>
+<p>
+Family remains central to life in Telangana. Respect for elders is deeply valued, and children are taught cultural traditions from a young age. Education is prioritized strongly, with families investing heavily in schooling and higher education. Social harmony is evident in the way different communities celebrate festivals together, demonstrating unity despite diversity.
+</p>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="content reverse">
+<img src="Images/Gemini_Generated_Image_k2mbusk2mbusk2mb.png" alt="Traditional Attire,">
+<div class="text">
+<h2>Traditional Attire, Food & Cultural Expression</h2>
+<p>
+Telangana’s cultural identity is reflected vividly in its attire and cuisine. Women traditionally wear sarees such as Pochampally, Gadwal, and Narayanpet, known for their intricate weaving patterns and vibrant colors. Men wear dhoti-kurta in villages and sherwani or formal attire in urban celebrations.
+</p>
+<p>
+Food is central to daily life. Spicy curries, millet-based dishes, rice preparations, and iconic Hyderabadi biryani showcase a blend of Telugu and Mughlai influences. Festivals such as Bathukamma and Bonalu highlight colorful floral arrangements, devotional songs, and community feasts that strengthen social bonds.
+</p>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="content">
+<img src="Images/photo.avif" alt="Music">
+<div class="text">
+<h2>Music, Entertainment & Everyday Aspirations</h2>
+<p>
+Music and entertainment are deeply woven into Telangana’s lifestyle. Folk songs known as Janapadalu narrate stories of love, bravery, and village life, while instruments like the dappu and shehnai accompany traditional performances. Hyderabad is also home to Tollywood, one of India’s largest film industries, producing films that blend classical ragas with modern beats.
+</p>
+<p>
+Today’s youth aspire toward diverse careers — from engineering and medicine to civil services, arts, sports, and entrepreneurship. With expanding infrastructure, digital growth, and educational reforms, Telangana continues to offer growing opportunities. Yet even as ambitions rise, people remain grounded in cultural pride and collective identity, making the lifestyle of Telangana both progressive and deeply rooted.
+</p>
+</div>
+</div>
+
+</section>
+
+<footer>
+<div class="footer-container">
+
+<div class="footer-column">
+<h3>Connect With Us</h3>
+<p>Follow our journey celebrating heritage and vibrant culture.</p>
+<p>F  T  I  Y</p>
+</div>
+
+<div class="footer-column">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="cuisines.html">Cuisines</a>
+<a href="lifestyle.html">Lifestyle</a>
+<a href="celebrations.html">Celebrations</a>
+<a href="arts.html">Arts</a>
+</div>
+
+<div class="footer-column">
+<h3>A Word</h3>
+<p class="quote">
+"Telangana is not just a state — it is a rhythm in every heartbeat, a harmony of heritage and hope, rising confidently toward the future."
+</p>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 Pride of Telangana. Celebrating heritage, one story at a time.
+</div>
+</footer>
+
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+
+<script>
+function toggleTheme(){
+document.body.classList.toggle("dark");
+document.querySelector(".theme-toggle").textContent =
+document.body.classList.contains("dark") ? "☀" : "🌙";
+}
+
+function scrollToTop(){
+window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>

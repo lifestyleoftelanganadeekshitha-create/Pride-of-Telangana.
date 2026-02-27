@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pride of Telangana</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+
+/* ========= ROOT COLORS ========= */
+:root {
+  --main-accent: #F4C430;
+  --heading: #1E1E1E;
+  --background: #FFF8E7;
+  --cultural: #7A1E2C;
+  --subtext: #666666;
+  --overlay: rgba(255,255,255,0.85);
+}
+
+/* ========= DARK MODE ========= */
+body.dark-mode {
+  --background: #121212;
+  --heading: #FFFFFF;
+  --subtext: #BBBBBB;
+  --overlay: rgba(30,30,30,0.9);
+}
+
+/* ========= GLOBAL ========= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family: 'Inter', sans-serif;
+  background: var(--background);
+  color: var(--heading);
+  transition: all 0.4s ease;
+}
+
+/* ========= NAVBAR ========= */
+header{
+  position:sticky;
+  top:0;
+  background: var(--overlay);
+  backdrop-filter: blur(10px);
+  padding: 20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+  transition:0.4s;
+}
+
+.logo{
+  font-family:'Playfair Display', serif;
+  font-size:22px;
+  font-weight:600;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--heading);
+  margin-left:30px;
+  font-size:14px;
+  position:relative;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:var(--main-accent);
+}
+
+nav a::after{
+  content:'';
+  position:absolute;
+  width:0%;
+  height:2px;
+  background:var(--main-accent);
+  left:0;
+  bottom:-5px;
+  transition:0.3s;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+#theme-toggle{
+  margin-left:25px;
+  font-size:18px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  transition:0.3s;
+  color:var(--heading);
+}
+
+/* ========= HERO ========= */
+.hero{
+  height:90vh;
+  background:url('Images/hero.jpg.jpg') center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+}
+
+.hero-content{
+  position:relative;
+  color:white;
+  max-width:800px;
+}
+
+.hero h1{
+  font-family:'Playfair Display', serif;
+  font-size:60px;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:18px;
+  opacity:0.9;
+}
+
+/* ========= SECTION ========= */
+.section{
+  padding:100px 8%;
+}
+
+/* ========= CARDS ========= */
+.cards{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap:40px;
+}
+
+.card{
+  background: var(--overlay);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 8px 20px rgba(0,0,0,0.05);
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:25px;
+  text-align:center;
+}
+
+.card button{
+  padding:10px 25px;
+  border:none;
+  background:var(--main-accent);
+  color:black;
+  font-weight:500;
+  cursor:pointer;
+  border-radius:6px;
+  transition:0.3s;
+}
+
+.card button:hover{
+  background:var(--cultural);
+  color:white;
+}
+
+/* ========= ABOUT ========= */
+.about{
+  display:flex;
+  gap:60px;
+  align-items:center;
+}
+
+.about-text{
+  flex:3;
+}
+
+.about-text h2{
+  font-family:'Playfair Display', serif;
+  font-size:36px;
+  margin-bottom:20px;
+}
+
+.about-text p{
+  color:var(--subtext);
+  line-height:1.8;
+}
+
+.about-img{
+  flex:1;
+}
+
+.about-img img{
+  width:100%;
+  border-radius:10px;
+}
+
+/* ========= FOOTER ========= */
+footer{
+  background: var(--overlay);
+  padding:70px 8%;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:50px;
+  border-top:1px solid rgba(0,0,0,0.05);
+  transition:0.4s;
+}
+
+footer h3{
+  font-family:'Playfair Display', serif;
+  margin-bottom:20px;
+}
+
+footer p, footer a{
+  color:var(--subtext);
+  font-size:14px;
+  text-decoration:none;
+  display:block;
+  margin-bottom:10px;
+}
+
+footer a:hover{
+  color:var(--main-accent);
+}
+
+.quote{
+  border-left:3px solid var(--main-accent);
+  padding-left:15px;
+  font-style:italic;
+}
+
+/* ========= SCROLL TO TOP ========= */
+.top-btn{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  background:var(--main-accent);
+  padding:12px 16px;
+  border-radius:50%;
+  cursor:pointer;
+  display:none;
+}
+
+/* ========= RESPONSIVE ========= */
+@media(max-width:900px){
+  .hero h1{
+    font-size:40px;
+  }
+
+  .about{
+    flex-direction:column;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"> ⭐Pride of Telangana</div>
+  <div style="display:flex;align-items:center;">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cuisines.html">Cuisines</a>
+      <a href="lifestyle.html">Lifestyle</a>
+      <a href="celebrations.html">Celebrations</a>
+      <a href="arts.html">Arts</a>
+    </nav>
+    <button id="theme-toggle">🌙</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content" data-aos="fade-up">
+    <h1>Pride of Telangana</h1>
+    <p>Where heritage breathes, traditions flourish, and culture tells its timeless story.</p>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="section">
+  <div class="cards">
+
+    <div class="card" data-aos="fade-up">
+      <img src="Images/Capture.PNG" alt="Cuisines">
+      <div class="card-content">
+        <button onclick="location.href='cuisines.html'">Cuisines</button>
+      </div>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+      <img src="Images/lifestyle.PNG" alt="Lifestyle">
+      <div class="card-content">
+        <button onclick="location.href='lifestyle.html'">Lifestyle</button>
+      </div>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="200">
+      <img src="Images/celebrations.PNG"alt="Celebrations">
+      <div class="card-content">
+        <button onclick="location.href='celebrations.html'">Celebrations</button>
+      </div>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="300">
+      <img src="Images/arts.jpg" alt="Arts">
+      <div class="card-content">
+        <button onclick="location.href='arts.html'">Arts</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about">
+  <div class="about-text" data-aos="fade-right">
+    <h2>About This Project</h2>
+    <p>
+      Pride of Telangana is a digital tribute celebrating the culture, traditions, cuisines, festivals, and artistic heritage of Telangana. This platform preserves the stories, flavors, and creative expressions that define the identity of the state. From vibrant celebrations to timeless art forms and everyday lifestyles, this project aims to uplift cultural awareness and build a meaningful bridge between tradition and modern identity.
+More than just a website, it serves as a cultural showcase that highlights the richness of Telangana’s language, crafts, music, and values. By exploring its heritage alongside its evolving contemporary life, this project reflects both the strength of its roots and the dynamism of its present. Pride of Telangana ultimately seeks to inspire appreciation, respect, and pride for the unique spirit of the state.
+    </p>
+  </div>
+
+  <div class="about-img" data-aos="fade-left">
+    <img src="Images/about.PNG" alt="About section">
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <h3>Connect With Us</h3>
+    <p>Follow our journey celebrating Telangana’s culture.</p>
+    <p>Instagram</p>
+    <p>Twitter</p>
+    <p>Facebook</p>
+  </div>
+
+  <div>
+    <h3>Quick Links</h3>
+    <a href="index.html">Home</a>
+    <a href="cuisines.html">Cuisines</a>
+    <a href="lifestyle.html">Lifestyle</a>
+    <a href="celebrations.html">Celebrations</a>
+    <a href="arts.html">Arts</a>
+  </div>
+
+  <div>
+    <h3>A Word</h3>
+    <div class="quote">
+      “Telangana is not just a land — it is rhythm, resilience, and rooted pride.”
+    </div>
+  </div>
+</footer>
+
+<div class="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ duration:1000, once:true });
+
+window.addEventListener("scroll", function(){
+  const btn = document.querySelector(".top-btn");
+  btn.style.display = window.scrollY > 500 ? "block" : "none";
+});
+
+/* THEME TOGGLE */
+const toggleBtn = document.getElementById("theme-toggle");
+const body = document.body;
+
+if(localStorage.getItem("theme") === "dark"){
+  body.classList.add("dark-mode");
+  toggleBtn.textContent = "☀️";
+}
+
+toggleBtn.addEventListener("click", () => {
+  body.classList.toggle("dark-mode");
+
+  if(body.classList.contains("dark-mode")){
+    toggleBtn.textContent = "☀️";
+    localStorage.setItem("theme","dark");
+  } else {
+    toggleBtn.textContent = "🌙";
+    localStorage.setItem("theme","light");
+  }
+});
+</script>
+
+</body>
+</html>

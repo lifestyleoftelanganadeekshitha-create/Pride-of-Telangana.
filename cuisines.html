@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuisines | Pride of Telangana</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= ROOT COLORS ================= */
+
+:root{
+    --bg:#f4ede3;
+    --nav:#efe6d8;
+    --text:#1a1a1a;
+    --accent:#d4a017;
+}
+
+body.dark{
+    --bg:#121212;
+    --nav:#1e1e1e;
+    --text:#f5f5f5;
+    --accent:#ffcc33;
+}
+
+/* ================= GENERAL ================= */
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    transition:0.4s ease;
+}
+
+h1,h2{
+    font-family:'Playfair Display', serif;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:var(--nav);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-family:'Playfair Display', serif;
+    font-size:22px;
+    font-weight:600;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text);
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+.nav-links a.active{
+    color:var(--accent);
+}
+
+.theme-toggle{
+    cursor:pointer;
+    font-size:18px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    position:relative;
+    height:85vh;
+    background:url("Images/Assorted-Telangana-cuisine-dishes-set-on-a-table.webp") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    top:0;
+    left:0;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:72px;
+    margin:0;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:18px;
+    max-width:650px;
+}
+
+/* ================= SECTION TITLE ================= */
+
+.section-title{
+    text-align:center;
+    margin:90px 0 10px;
+    font-size:42px;
+}
+
+.section-subtitle{
+    text-align:center;
+    font-size:15px;
+    margin-bottom:60px;
+    color:#777;
+}
+
+body.dark .section-subtitle{
+    color:#bbb;
+}
+
+/* ================= GALLERY ================= */
+
+.gallery-row{
+    position:relative;
+    padding:20px 80px;
+    margin-bottom:50px;
+}
+
+.gallery-container{
+    display:flex;
+    gap:25px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+}
+
+.gallery-container::-webkit-scrollbar{
+    display:none;
+}
+
+.card{
+    position:relative;
+    min-width:350px;
+    height:240px;
+    border-radius:14px;
+    overflow:hidden;
+}
+
+.card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* HOVER OVERLAY */
+
+.overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(50,50,50,0.65);
+    color:white;
+    opacity:0;
+    transition:0.4s;
+    padding:25px;
+    font-size:14px;
+    display:flex;
+    align-items:center;
+}
+
+.card:hover .overlay{
+    opacity:1;
+}
+
+/* ARROWS */
+
+.arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:var(--accent);
+    border:none;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.arrow.left{ left:40px; }
+.arrow.right{ right:40px; }
+
+/* ================= SCROLL TO TOP ================= */
+
+#topBtn{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:var(--accent);
+    border:none;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    font-size:20px;
+    cursor:pointer;
+    display:none;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    margin-top:120px;
+    background:var(--nav);
+    padding:60px;
+    text-align:center;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">⭐ Pride of Telangana</div>
+
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="cuisines.html" class="active">CUISINES</a>
+        <a href="lifestyle.html">LIFESTYLE</a>
+        <a href="celebrations.html">CELEBRATIONS</a>
+        <a href="arts.html">ARTS</a>
+        <span class="theme-toggle" onclick="toggleTheme()">🌙</span>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Cuisines of Telangana</h1>
+        <p>A symphony of spices, traditions, and flavors passed down through generations — taste the soul of Telangana.</p>
+    </div>
+</section>
+
+<h2 class="section-title">A Culinary Journey</h2>
+<p class="section-subtitle">Hover over each dish to discover its story. Scroll left and right to explore more.</p>
+
+<!-- ================= 3 GALLERY ROWS ================= -->
+
+<!-- ROW 1 -->
+<div class="gallery-row">
+<button class="arrow left" onclick="scrollRow(this,-400)">‹</button>
+<div class="gallery-container">
+
+<div class="card"><img src="Images/biryani.jfif" alt="Biryani">
+<div class="overlay">Hyderabadi Biryani blends fragrant rice, saffron, and tender meat slow-cooked to perfection. It represents centuries of royal heritage and culinary mastery.</div></div>
+
+<div class="card"><img src="Images/tasty-healthy-double-ka-meeta-600nw-2136529687.webp" alt="Double ka Meetha">
+<div class="overlay">Double Ka Meetha is a saffron-infused bread dessert enriched with cardamom and topped with nuts, transforming humble ingredients into indulgence.</div></div>
+
+<div class="card"><img src="Images/Sarvapindi.jfif" alt="Sarva Pindi">
+<div class="overlay">Sarva Pindi is a spiced rice flour pancake cooked slowly until crisp, showcasing Telangana’s rustic culinary tradition.</div></div>
+
+<div class="card"><img src="Images/boti kura.jfif" alt="Golichina Mamsam">
+<div class="overlay">Golichina Mamsam is fiery mutton tossed with garlic, red chilies, and curry leaves — bold, intense, unforgettable.</div></div>
+
+</div>
+<button class="arrow right" onclick="scrollRow(this,400)">›</button>
+</div>
+
+<!-- ROW 2 -->
+<div class="gallery-row">
+<button class="arrow left" onclick="scrollRow(this,-400)">‹</button>
+<div class="gallery-container">
+
+<div class="card"><img src="Images/pachipulsu.jfif" alt="pachipulsu">
+<div class="overlay">Pachi Pulusu is a refreshing raw tamarind broth infused with onions and green chilies, perfect for hot afternoons.</div></div>
+
+<div class="card"><img src="Images/punugulu.jfif" alt="punugulu">
+<div class="overlay">Punugulu are crispy, deep-fried snack balls made from fermented rice and urad dal batter. they’re served with coconut or peanut chutney </div></div>
+
+<div class="card"><img src="Images/sakinalu.jfif" alt="Sakinalu">
+<div class="overlay">Sakinalu are crispy spiral snacks prepared during festivals, symbolizing celebration and tradition.</div></div>
+
+<div class="card"><img src="Images/Jonna rotte.jfif"alt="Jonna Rotte">
+<div class="overlay">Jonna Rotte is a wholesome sorghum flatbread enjoyed with spicy curries across Telangana villages.</div></div>
+
+</div>
+<button class="arrow right" onclick="scrollRow(this,400)">›</button>
+</div>
+
+<!-- ROW 3 -->
+<div class="gallery-row">
+<button class="arrow left" onclick="scrollRow(this,-400)">‹</button>
+<div class="gallery-container">
+
+<div class="card"><img src="Images/Irani & Osmania.jfif" alt="Irani chai">
+<div class="overlay">Irani Chai pairs perfectly with Osmania biscuits, a beloved Hyderabad evening ritual.</div></div>
+
+<div class="card"><img src="Images/haleem.jfif" alt="haleem">
+<div class="overlay">Haleem is a slow-cooked dish made with wheat, lentils, spices, and tender meat. Popular during Ramadan in Hyderabad, it’s rich, and deeply flavorful.</div></div>
+
+<div class="card"><img src="Images/Bommaidalu pulsu.jfif" alt="Bommaidalu pulsu">
+<div class="overlay">Mirchi ka Salan balances heat and tanginess in a creamy peanut and sesame gravy.</div></div>
+
+<div class="card"><img src="Images/burelu.jfif" alt="burelu">
+<div class="overlay">Burelu are sweet dumplings stuffed with jaggery and lentil filling, coated in rice batter, and deep-fried. They are commonly prepared during festivals.</div></div>
+
+</div>
+<button class="arrow right" onclick="scrollRow(this,400)">›</button>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+© 2026 Pride of Telangana. Celebrating heritage, one story at a time.
+</footer>
+
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+
+<script>
+
+/* THEME SWITCH */
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+    const icon=document.querySelector(".theme-toggle");
+    icon.textContent=document.body.classList.contains("dark")?"☀":"🌙";
+}
+
+/* SCROLL ROW */
+function scrollRow(btn,amount){
+    const container=btn.parentElement.querySelector(".gallery-container");
+    container.scrollBy({left:amount,behavior:'smooth'});
+}
+
+/* SCROLL TO TOP */
+window.onscroll=function(){
+    document.getElementById("topBtn").style.display=
+    document.documentElement.scrollTop>300?"block":"none";
+};
+
+function scrollToTop(){
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+</script>
+
+</body>
+</html>

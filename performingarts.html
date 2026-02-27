@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performing Arts | Pride of Telangana</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#f3eadf;
+    --text:#2b2b2b;
+    --accent:#d4a017;
+    --card:#ffffff;
+}
+body.dark{
+    --bg:#121212;
+    --text:#eeeeee;
+    --card:#1e1e1e;
+}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    transition:0.4s ease;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    position:sticky;
+    top:0;
+    background:var(--bg);
+    z-index:1000;
+}
+.logo{
+    font-family:'Playfair Display', serif;
+    font-size:22px;
+    font-weight:700;
+}
+nav a{
+    text-decoration:none;
+    margin:0 18px;
+    font-size:14px;
+    letter-spacing:1px;
+    color:var(--text);
+}
+nav a.active{
+    color:var(--accent);
+}
+.theme-toggle{
+    cursor:pointer;
+    font-size:18px;
+}
+
+/* HERO */
+.hero{
+    height:85vh;
+    background:url("Images/images.jfif") center/cover no-repeat;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+.hero::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+.hero h1{
+    font-family:'Playfair Display', serif;
+    font-size:60px;
+}
+.hero p{
+    font-size:18px;
+}
+
+/* SECTION */
+.section{
+    padding:100px 12%;
+}
+.section-title{
+    text-align:center;
+    font-family:'Playfair Display', serif;
+    font-size:42px;
+}
+.section-title::after{
+    content:"";
+    display:block;
+    width:80px;
+    height:4px;
+    background:var(--accent);
+    margin:15px auto 70px;
+}
+
+/* ART BLOCK */
+.art-block{
+    display:flex;
+    align-items:center;
+    gap:60px;
+    margin-bottom:90px;
+}
+.art-block img{
+    width:420px;
+    height:260px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    transition:0.4s ease;
+}
+.art-block img:hover{
+    transform:scale(1.03);
+    box-shadow:0 20px 50px rgba(212,160,23,0.35);
+}
+.art-text h2{
+    font-family:'Playfair Display', serif;
+    font-size:28px;
+    margin-bottom:15px;
+}
+.art-text p{
+    font-size:16px;
+    line-height:1.8;
+}
+
+/* FOOTER */
+footer{
+    background:var(--card);
+    padding:70px 12%;
+    margin-top:100px;
+}
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+}
+.footer-column{
+    width:30%;
+    min-width:220px;
+}
+.footer-column h3{
+    font-family:'Playfair Display', serif;
+    margin-bottom:20px;
+}
+.footer-column a{
+    display:block;
+    text-decoration:none;
+    color:var(--text);
+    margin:6px 0;
+}
+.quote{
+    font-style:italic;
+    border-left:4px solid var(--accent);
+    padding-left:15px;
+}
+.copyright{
+    text-align:center;
+    margin-top:50px;
+    font-size:13px;
+}
+
+/* SCROLL BUTTON */
+#topBtn{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:var(--accent);
+    border:none;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">⭐ Pride of Telangana</div>
+<nav>
+<a href="index.html">HOME</a>
+<a href="cuisines.html">CUISINES</a>
+<a href="lifestyle.html">LIFESTYLE</a>
+<a href="celebrations.html">CELEBRATIONS</a>
+<a href="arts.html" class="active">ARTS</a>
+<span class="theme-toggle" onclick="toggleTheme()">🌙</span>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Performing Arts</h1>
+<p>The living rhythms and dramatic traditions of Telangana.</p>
+</div>
+</section>
+
+<section class="section">
+
+<div class="section-title">Five Living Traditions</div>
+
+<div class="art-block">
+<img src="Images/download (2).jfif" alt="Perini Sivatandavam">
+<div class="art-text">
+<h2>Perini Sivatandavam — The Warrior Dance</h2>
+<p>Perini Sivatandavam is an ancient dance tradition that originated during the Kakatiya dynasty. Historically performed by warriors before heading into battle, the dance is dedicated to Lord Shiva and embodies fierce energy, strength, and devotion. With powerful footwork, intense expressions, and rhythmic movements, Perini represents courage and spiritual awakening. Revived in the 20th century, it now stands as a proud cultural symbol of Telangana’s historic valor and artistic resilience.</p>
+</div>
+</div>
+
+<div class="art-block">
+<img src="Images/download (1).jfif" alt="Lambadi Dance">
+<div class="art-text">
+<h2>Lambadi Dance — Banjara Folk Expression</h2>
+<p>Lambadi dance is a vibrant folk tradition of the Banjara community. Characterized by colorful costumes adorned with mirror work and heavy jewelry, this dance features graceful hand gestures and rhythmic group movements. It is often performed during festivals and celebrations, reflecting themes of joy, migration, and community life. The dance not only entertains but also preserves the identity and oral history of the Lambadi people.</p>
+</div>
+</div>
+
+<div class="art-block">
+<img src="Images/sam-1.webp" alt="Gusadi Dance">
+<div class="art-text">
+<h2>Gusadi Dance — Tribal Ecstasy</h2>
+<p>Performed by the Raj Gond tribe during the Dandari festival, Gusadi dance is deeply spiritual and energetic. Dancers wear elaborate peacock feather headgear and body paint while moving rhythmically to drums and wind instruments. The performance symbolizes a connection to nature and tribal deities. Gusadi reflects the rich indigenous traditions of Telangana and continues to be an essential part of tribal celebrations.</p>
+</div>
+</div>
+
+<div class="art-block">
+<img src="Images/images (1).jfif">
+<div class="art-text">
+<h2>Dappu Dance — The Drumbeat of Telangana</h2>
+<p>Dappu is a powerful percussion-based performance centered around a flat drum that produces a thunderous rhythm. Traditionally associated with social movements and public gatherings, Dappu performances energize audiences with synchronized drumming and dance steps. It has become a symbol of cultural pride and social identity in Telangana, especially during festivals and political movements.</p>
+</div>
+</div>
+
+<div class="art-block">
+<img src="Images/download.jfif">
+<div class="art-text">
+<h2>Chindu Bhagavatam — Folk Theatre</h2>
+<p>Chindu Bhagavatam is a traditional folk theatre form that blends drama, music, and storytelling. Performed in open spaces and temple courtyards, it narrates mythological tales from the Ramayana and Mahabharata. Artists wear elaborate costumes and makeup, transforming into gods and legendary characters. This vibrant theatrical tradition ensures that ancient stories remain alive and accessible to rural communities.</p>
+</div>
+</div>
+
+</section>
+
+<footer>
+<div class="footer-container">
+
+<div class="footer-column">
+<h3>Connect With Us</h3>
+<p>Follow our journey as we celebrate the timeless heritage and vibrant culture of Telangana.</p>
+</div>
+
+<div class="footer-column">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="cuisines.html">Cuisines</a>
+<a href="lifestyle.html">Lifestyle</a>
+<a href="celebrations.html">Celebrations</a>
+<a href="arts.html">Arts</a>
+</div>
+
+<div class="footer-column">
+<h3>A Word</h3>
+<p class="quote">“Telangana is not just a state — it is a rhythm, a story, and a performance passed through generations.”</p>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 Pride of Telangana. All Rights Reserved.
+</div>
+</footer>
+
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+
+<script>
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+}
+function scrollToTop(){
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
